@@ -7,4 +7,5 @@ return [
     'tel' => 20,
     'password_default' => 8,
     'max_length_50' => 50,
+    'expire' => 15,
 ];

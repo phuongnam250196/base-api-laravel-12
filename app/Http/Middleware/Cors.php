@@ -27,7 +27,10 @@ class Cors
 
         $response->headers->set('Access-Control-Allow-Origin', '*');
         $response->headers->set('Access-Control-Allow-Methods', 'POST, GET, OPTIONS, PUT, DELETE, PATCH');
-        $response->headers->set('Access-Control-Allow-Headers', 'Content-Type, X-Auth-Token, Origin, Authorization, X-Requested-With, Accept');
+        $response->headers->set(
+            'Access-Control-Allow-Headers',
+            'Content-Type, X-Auth-Token, Origin, Authorization, X-Requested-With, Accept'
+        );
 
         return $response;
     }

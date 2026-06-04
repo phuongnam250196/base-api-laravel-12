@@ -4,7 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Helpers\ResponseHelper;
 use App\Http\Controllers\BaseController;
+use App\Http\Requests\Auth\ForgotPasswordRequest;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Http\Requests\Auth\ResetPasswordRequest;
+use App\Http\Requests\Auth\VerifyEmailChangeRequest;
 use App\Services\Auth\AuthService;
 use Illuminate\Http\JsonResponse;
 
@@ -15,7 +18,7 @@ class AuthController extends BaseController
      */
     public function __construct()
     {
-        $this->middleware($this->authMiddleware())->except(['login']);
+        $this->middleware($this->authMiddleware())->except(['login', 'resetPassword', 'forgotPassword', 'verifyEmailChange']);
     }
 
     /**
@@ -31,17 +34,7 @@ class AuthController extends BaseController
             return $this->sendResponse($loginData, '', trans('auth.login_success'));
         }
 
-        return $this->sendFailedLoginResponse();
-    }
-
-    /**
-     * sendFailedLoginResponse
-     *
-     * @return JsonResponse
-     */
-    protected function sendFailedLoginResponse(): JsonResponse
-    {
-        return ResponseHelper::sendResponse(ResponseHelper::STATUS_CODE_UNAUTHORIZED, trans('auth.failed'), null);
+        return $this->sendErrorResponse(trans('auth.failed'), null, ResponseHelper::STATUS_CODE_UNAUTHORIZED);
     }
 
     /**
@@ -64,5 +57,49 @@ class AuthController extends BaseController
     {
         AuthService::getInstance()->logout();
         return $this->sendSuccessResponse(true, trans('auth.logout_success'));
+    }
+
+    /**
+     * resetPassword
+     *
+     * @param  ResetPasswordRequest $request
+     * @return JsonResponse
+     */
+    public function resetPassword(ResetPasswordRequest $request): JsonResponse
+    {
+        $data = AuthService::getInstance()->resetPassword($request->only([
+            'mail_address', 'password', 'new_password',
+        ]));
+        if ($data) {
+            return $this->sendResponse($data, '', trans('auth.login_success'));
+        }
+
+        return $this->sendErrorResponse(trans('auth.failed'), null, ResponseHelper::STATUS_CODE_UNAUTHORIZED);
+    }
+
+    /**
+     * forgotPassword
+     *
+     * @param  ForgotPasswordRequest $request
+     * @return JsonResponse
+     */
+    public function forgotPassword(ForgotPasswordRequest $request): JsonResponse
+    {
+        AuthService::getInstance()->forgotPassword($request->only(['mail_address']));
+        return $this->sendSuccessResponse(true, trans('auth.forgot_password_success'));
+    }
+
+    /**
+     * verifyEmailChange
+     *
+     * @param  VerifyEmailChangeRequest $request
+     * @return JsonResponse
+     */
+    public function verifyEmailChange(VerifyEmailChangeRequest $request): JsonResponse
+    {
+        AuthService::getInstance()->verifyEmailChange($request->only([
+            'mail_address', 'password', 'new_password',
+        ]));
+        return $this->sendSuccessResponse(true, trans('auth.verify_email_success'));
     }
 }
