@@ -123,4 +123,15 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Front-end Application URL
+    |--------------------------------------------------------------------------
+    |
+    | This URL is used by the application to define the location of the
+    | front-end interface, which is useful for CORS configuration,
+    | mail notifications, and cross-platform redirections.
+    |
+    */
+    'fe_url' => env('APP_FE_URL', 'http://localhost:3011'),
 ];

@@ -13,16 +13,14 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
-            $table->rememberToken();
+            $table->string('mail_address')->unique()->comment('メールアドレス');
+            $table->string('password')->comment('パスワード');
+            $table->boolean('role', 2)->comment('役割');
             $table->timestamps();
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
-            $table->string('email')->primary();
+            $table->string('mail_address')->primary();
             $table->string('token');
             $table->timestamp('created_at')->nullable();
         });

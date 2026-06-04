@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Helpers\ResponseHelper;
 use Closure;
 use Exception;
 use Illuminate\Support\Str;
@@ -345,4 +346,16 @@ abstract class BaseService
      * @return \Illuminate\Database\Eloquent\Builder|\Illuminate\Database\Query\Builder
      */
     abstract public function makeNewQuery();
+
+    /**
+     * sendError
+     *
+     * @param  string $message
+     * @param  int $code
+     * @return array
+     */
+    protected function sendError(string $message = '', int $code = ResponseHelper::STATUS_CODE_BAD_REQUEST): array
+    {
+        return ResponseHelper::sendError($message,  $code);
+    }
 }
