@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('company_id')->comment('企業ID');
             $table->string('stripe_id', 255)->comment('stripeのお客ID');
-            $table->string('pm_name', 255)->nullable()->comment('カード名義人');
+            $table->string('pm_name', 255)->comment('カード名義人');
             $table->string('pm_last_four', 4)->comment('カードの下4桁');
             $table->string('pm_brand', 10)->comment('カードのブランド');
             $table->timestamps();

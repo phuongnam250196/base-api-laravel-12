@@ -17,6 +17,7 @@ return new class extends Migration
             $table->unsignedBigInteger('invoice_id')->comment('請求書番ID');
             $table->date('payment_date')->nullable()->comment('入金日');
             $table->integer('amount')->nullable()->comment('入金額');
+            $table->softDeletes();
             $table->timestamps();
         });
     }
