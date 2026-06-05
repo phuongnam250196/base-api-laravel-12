@@ -98,7 +98,7 @@ class AuthController extends BaseController
     public function verifyEmailChange(VerifyEmailChangeRequest $request): JsonResponse
     {
         AuthService::getInstance()->verifyEmailChange($request->only([
-            'mail_address', 'password', 'new_password',
+            'mail_address', 'token', 'password', 'new_password',
         ]));
         return $this->sendSuccessResponse(true, trans('auth.verify_email_success'));
     }

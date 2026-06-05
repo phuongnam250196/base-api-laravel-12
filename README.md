@@ -1,59 +1,86 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# JAC API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+JAC API is a specialized backend service built with Laravel 11, designed to provide a robust authentication system and core business logic for the JAC application. It features a modern architecture with a focus on security, scalability, and internationalization.
 
-## About Laravel
+## Key Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### 1. Robust Authentication
+- **JWT-Based**: Secure stateless authentication using JSON Web Tokens.
+- **Full Auth Flow**: Includes Login, Logout, Profile Management (`/me`), Forgot Password, and Reset Password.
+- **Email Verification**: Specialized logic for verifying email changes with token validation.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 2. Localization & Multi-language
+The system is pre-configured with extensive support for:
+- **Vietnamese (vi_VN)**: Localized address formats, person names, and date-time strings (Carbon).
+- **Korean (ko_KR)**: Specialized internet and person providers for regional data accuracy.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 3. API Documentation
+- **OpenAPI 3.0**: Fully documented using PHP Attributes.
+- **Swagger UI**: Integrated testing interface to explore and execute API endpoints directly.
 
-## Learning Laravel
+### 4. Clean Architecture
+- **Controller-Service Pattern**: Business logic is decoupled from controllers into dedicated Service classes (e.g., `AuthService`).
+- **Request Validation**: Strict data validation using specialized Form Request classes.
+- **Standardized Responses**: Consistent JSON structure for success and error states managed via `ResponseHelper`.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Tech Stack
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Framework:** Laravel 11.x
+- **PHP:** 8.2+
+- **Auth:** JWT-Auth (tymon/jwt-auth)
+- **Documentation:** L5-Swagger (OpenAPI 3.0)
 
-## Laravel Sponsors
+## Getting Started
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Installation
 
-### Premium Partners
+1. **Clone the repository:**
+   ```bash
+   git clone <repository-url>
+   cd jac-api
+   ```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+2. **Install dependencies:**
+   ```bash
+   composer install
+   ```
 
-## Contributing
+3. **Environment Configuration:**
+   ```bash
+   cp .env.example .env
+   ```
+   Update `.env` with your database credentials and `APP_URL`.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+4. **Generate Security Keys:**
+   ```bash
+   php artisan key:generate
+   php artisan jwt:secret
+   ```
 
-## Code of Conduct
+5. **Database Setup:**
+   ```bash
+   php artisan migrate
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Documentation
 
-## Security Vulnerabilities
+check lint, run:
+```bash
+./vendor/bin/phpcs ./app
+./vendor/bin/phpcbf
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+To generate or update the Swagger documentation, run:
+```bash
+php artisan l5-swagger:generate
+```
 
-## License
+View the interactive API docs at:
+`{APP_URL}/api/documentation` (e.g., `http://localhost:8000/api/documentation`)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Development
+
+### Standard Response Structure
+All responses follow this pattern:
+- **Success:** `{ "success": true, "data": {...}, "message": "..." }`
+- **Error:** `{ "success": false, "message": "...", "errors": [...] }`
