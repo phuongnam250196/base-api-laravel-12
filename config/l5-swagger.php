@@ -12,7 +12,7 @@ return [
                 /*
                  * Route for accessing api documentation interface
                  */
-                'api' => 'api/documentation',
+                'api' => env('L5_SWAGGER_ENABLED', true) ? 'api/documentation' : null,
             ],
             'paths' => [
                 /*
@@ -54,12 +54,12 @@ return [
             /*
              * Route for accessing parsed swagger annotations.
              */
-            'docs' => 'docs',
+            'docs' => env('L5_SWAGGER_ENABLED', true) ? 'docs' : null,
 
             /*
              * Route for Oauth2 authentication callback.
              */
-            'oauth2_callback' => 'api/oauth2-callback',
+            'oauth2_callback' => env('L5_SWAGGER_ENABLED', true) ? 'api/oauth2-callback' : null,
 
             /*
              * Middleware allows to prevent unexpected access to API documentation
