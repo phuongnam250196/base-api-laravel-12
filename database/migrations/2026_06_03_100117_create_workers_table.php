@@ -17,9 +17,10 @@ return new class extends Migration
             $table->date('date_of_birth')->nullable()->comment('生年月日');
             $table->string('post_code', 8)->nullable()->comment('郵便番号');
             $table->string('prefecture', 255)->nullable()->comment('都道府県');
-            $table->text('address_1')->nullable()->comment('市区町村番地');
+            $table->string('address_1', 500)->nullable()->comment('市区町村番地');
             $table->string('address_2', 255)->nullable()->comment('建物名／部屋番号');
             $table->date('expiry_of_stay')->nullable()->comment('在留期限');
+            $table->softDeletes();
             $table->timestamps();
         });
     }

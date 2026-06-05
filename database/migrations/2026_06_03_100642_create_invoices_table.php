@@ -18,8 +18,10 @@ return new class extends Migration
             $table->integer('amount')->nullable()->comment('請求金額');
             $table->date('issued_date')->nullable()->comment('請求書発行日');
             $table->date('payment_date')->nullable()->comment('お支払期限');
+            $table->boolean('status')->nullable()->comment('支払状況');
             $table->integer('declare_amount')->nullable()->comment('申告金額');
             $table->text('declare_content')->nullable()->comment('内容');
+            $table->softDeletes();
             $table->timestamps();
         });
     }

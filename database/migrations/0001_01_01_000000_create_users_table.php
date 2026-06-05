@@ -15,7 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('mail_address')->unique()->comment('メールアドレス');
             $table->string('password')->comment('パスワード');
-            $table->boolean('role', 2)->comment('役割');
+            $table->boolean('role')->comment('役割')->default(2); // 1: 管理者, 2: 一般ユーザー
+            $table->softDeletes();
             $table->timestamps();
         });
 
@@ -23,15 +24,6 @@ return new class extends Migration
             $table->string('mail_address')->primary();
             $table->string('token');
             $table->timestamp('created_at')->nullable();
-        });
-
-        Schema::create('sessions', function (Blueprint $table) {
-            $table->string('id')->primary();
-            $table->foreignId('user_id')->nullable()->index();
-            $table->string('ip_address', 45)->nullable();
-            $table->text('user_agent')->nullable();
-            $table->longText('payload');
-            $table->integer('last_activity')->index();
         });
     }
 
@@ -42,6 +34,5 @@ return new class extends Migration
     {
         Schema::dropIfExists('users');
         Schema::dropIfExists('password_reset_tokens');
-        Schema::dropIfExists('sessions');
     }
 };

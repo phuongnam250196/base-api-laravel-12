@@ -15,10 +15,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
         User::create([
-            'mail_address' => 'admin@gmail.com',
+            'mail_address' => 'admin@dt-solution.com',
             'password' => bcrypt('12345678a@'),
             'role' => User::ROLE_ADMIN,
         ]);
