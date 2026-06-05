@@ -13,11 +13,6 @@ use Illuminate\Http\JsonResponse;
 class Controller extends BaseController
 {
     use AuthorizesRequests, DispatchesJobs, ValidatesRequests;
-
-    /**
-     * constructor
-     *
-     */
     public function __construct()
     {
         $this->middleware('logRequest');
