@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('workers', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('company_id')->comment('企業ID');
+            $table->string('name', 255)->nullable()->comment('名前');
             $table->date('date_of_birth')->nullable()->comment('生年月日');
             $table->string('post_code', 8)->nullable()->comment('郵便番号');
             $table->string('prefecture', 255)->nullable()->comment('都道府県');

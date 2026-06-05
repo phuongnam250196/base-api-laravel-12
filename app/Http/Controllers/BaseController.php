@@ -10,12 +10,12 @@ class BaseController extends Controller
     protected $guard = 'api';
 
     /**
-     * getParamRequest
+     * getParams
      *
      * @param  Request $request
      * @return array
      */
-    public function getParamRequest(Request $request): array
+    public function getParams(Request $request): array
     {
         $search = data_get($request, 'search');
         $perPage = data_get($request, 'per_page');

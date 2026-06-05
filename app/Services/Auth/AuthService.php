@@ -44,7 +44,10 @@ class AuthService extends BaseService
             if (!$user || !Hash::check($password, $user->password)) {
                 return null;
             }
-            $token = auth()->guard('api')->login($user);
+            /** @var \App\Models\User $user */
+            /** @var \PHPOpenSourceSaver\JWTAuth\JWTGuard $guard */
+            $guard = auth()->guard('api');
+            $token = $guard->login($user);
             return $this->respondWithToken($token);
         } catch (Exception $e) {
             throw new Exception($e->getMessage());
@@ -58,8 +61,10 @@ class AuthService extends BaseService
      */
     public function logout(): void
     {
-        auth()->invalidate();
-        auth()->guard('api')->logout();
+        /** @var \PHPOpenSourceSaver\JWTAuth\JWTGuard $guard */
+        $guard = auth()->guard('api');
+        $guard->invalidate();
+        $guard->logout();
     }
 
     /**
@@ -70,11 +75,14 @@ class AuthService extends BaseService
      */
     protected function respondWithToken($token): array
     {
+        /** @var \PHPOpenSourceSaver\JWTAuth\JWTGuard $guard */
+        $guard = auth()->guard('api');
+
         return [
             'me' => $this->me(),
             'access_token' => $token,
             'token_type' => 'Bearer',
-            'expires_in' => auth()->factory()->getTTL(),
+            'expires_in' => $guard->factory()->getTTL(),
         ];
     }
 
@@ -87,10 +95,11 @@ class AuthService extends BaseService
     public function changePassword(array $data): array
     {
         try {
+            /** @var \App\Models\User $user */
             $user = auth()->guard('api')->user();
             $password = $data['old_password'];
 
-            if ($data['confirm_password'] !== $data['new_password']) {
+            if (!$user || $data['confirm_password'] !== $data['new_password']) {
                 return ResponseHelper::sendError('Password not match!');
             }
 
@@ -102,7 +111,9 @@ class AuthService extends BaseService
                 'password' => $data['new_password'],
             ]);
 
-            $token = auth()->guard('api')->login($user);
+            /** @var \PHPOpenSourceSaver\JWTAuth\JWTGuard $guard */
+            $guard = auth()->guard('api');
+            $token = $guard->login($user);
             return $this->respondWithToken($token);
         } catch (Exception $e) {
             throw new Exception($e->getMessage());

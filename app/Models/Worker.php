@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Worker extends Model
 {
@@ -12,8 +13,18 @@ class Worker extends Model
      * @var list<string>
      */
     protected $fillable = [
-        'user_id', 'company_id', 'name',
+        'company_id', 'name',
         'date_of_birth', 'post_code', 'prefecture',
         'address_1', 'address_2', 'expiry_of_stay',
     ];
+
+    /**
+     * company
+     *
+     * @return BelongsTo
+     */
+    public function company(): BelongsTo
+    {
+        return $this->belongsTo(Company::class, 'company_id');
+    }
 }
